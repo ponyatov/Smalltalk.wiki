@@ -257,36 +257,36 @@ x := Random new next; yourself. x next. "поток случайных чисе�
 x := 100 atRandom.                      "быстрое случайное число"
 ```
 
-#### Побитовая манипуляция:
+#### Побитовые операции:
 
 ```Smalltalk
 | b x |
-x := 16rFF bitAnd: 16r0F.           "and bits"
-x := 16rF0 bitOr: 16r0F.            "or bits"
-x := 16rFF bitXor: 16r0F.           "xor bits"
-x := 16rFF bitInvert.               "invert bits"
-x := 16r0F bitShift: 4.             "left shift"
-x := 16rF0 bitShift: -4.            "right shift"
-"x := 16r80 bitAt: 7."              "bit at position (0|1) [!Squeak]"
-x := 16r80 highbit.                 "position of highest bit set"
-b := 16rFF allMask: 16r0F.          "test if all bits set in mask set in receiver"
-b := 16rFF anyMask: 16r0F.          "test if any bits set in mask set in receiver"
-b := 16rFF noMask: 16r0F.           "test if all bits set in mask clear in receiver"
+x := 16rFF bitAnd: 16r0F.           "побитовый И (наложение маски)"
+x := 16rF0 bitOr: 16r0F.            "ИЛИ (установка бит)"
+x := 16rFF bitXor: 16r0F.           "инверсия бит (в позиции 1 в маске)"
+x := 16rFF bitInvert.               "инверсия всех бит"
+x := 16r0F bitShift: 4.             "сдвиг влево"
+x := 16rF0 bitShift: -4.            "сдвиг вправо"
+"x := 16r80 bitAt: 7."              "чтение единичного бита из позиции (0|1) [!Squeak]"
+x := 16r80 highbit.                 "позиция старшего установленного бита"
+b := 16rFF allMask: 16r0F.          "проверить, все ли биты, указанные в маске, установлены"
+b := 16rFF anyMask: 16r0F.          "проверить, установлен ли какой-либо бит по маске"
+b := 16rFF noMask: 16r0F.           "проверить, все ли биты очищены по маске"
 ```
 
 #### Преобразование:
 
 ```Smalltalk
 | x |
-x := 3.99 asInteger.               "convert number to integer (truncates in Squeak)"
-x := 3.99 asFraction.              "convert number to fraction"
-x := 3 asFloat.                    "convert number to float"
-x := 65 asCharacter.               "convert integer to character"
-x := $A asciiValue.                "convert character to integer"
-x := 3.99 printString.             "convert object to string via printOn:"
-x := 3.99 storeString.             "convert object to string via storeOn:"
-x := 15 radix: 16.                 "convert to string in given base"
-x := 15 printStringBase: 16.
+x := 3.99 asInteger.               "в целое число (в Squeak усечение)"
+x := 3.99 asFraction.              "в дробь"
+x := 3 asFloat.                    "в плавающее число"
+x := 65 asCharacter.               "целое в букву"
+x := $A asciiValue.                "букву в целое"
+x := 3.99 printString.             "объект в строку через printOn:"
+x := 3.99 storeString.             "объект в строку через storeOn:"
+x := 15 radix: 16.                 "в строку в указанном основании счисления"
+x := 15 printStringBase: 16.       "в hex строку"
 x := 15 storeStringBase: 16.
 ```
 
