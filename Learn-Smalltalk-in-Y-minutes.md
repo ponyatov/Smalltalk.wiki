@@ -45,26 +45,26 @@ We start by sending size to self. self is the object currently running the code 
 
 If the block is run then we do some more message sending to the argument object and noting the ^ we return the answer back to our starting point and it gets assigned to result. If the block is ignored we seem to run out of code and so self is returned and assigned to result.
 
-## Smalltalk quick reference cheat-sheet
+## Краткая шпаргалка по Smalltalk
 
-Taken from [Smalltalk Cheatsheet](http://www.angelfire.com/tx4/cus/notes/smalltalk.html)
+Взято из [Smalltalk шпаргалка](http://www.angelfire.com/tx4/cus/notes/smalltalk.html)
 
-### Allowable characters:
+### Допустимые символы (в именах классов, сообщений, переменных,..):
 
-* a-z
-* A-Z
-* 0-9
-* .+/*~<>@%|&?
-* blank, tab, cr, ff, lf
+* `a-z`
+* `A-Z`
+* `0-9`
+* `.+/*~<>@%|&?`
+* пробел, tab, cr, ff, lf
 
-### Variables:
+### Переменные:
 
 * variable names must be declared before use but are untyped
 * shared vars (globals, class vars) conventionally begin with uppercase (except the reserved names shown below)
 * local vars (instance vars, temporaries, method & block arguments) conventionally begin with lowercase
 * reserved names: nil, true, false, self, super, and thisContext
 
-### Variable scope:
+### Область действия переменных:
 
 * Global: defined in a Dictionary named ‘Smalltalk’ and accessible by all objects in system
 * Special: (reserved) Smalltalk, super, self, true, false, & nil
@@ -78,12 +78,12 @@ Taken from [Smalltalk Cheatsheet](http://www.angelfire.com/tx4/cus/notes/smallta
 * Instance Variables: unique to each instance of a class
 
 ```Smalltalk
-"Comments are enclosed in quotes and may be arbitrary length"
+" Комментарии заключены в кавычки и могут быть произвольной длины "
 ```
 ```Smalltalk
-"Period (.) is the statement separator. Not required on last line of a method"
+" Точка (.) является разделителем выражений. Не обязательна в последней строке метода "
 ```
-#### Transcript:
+#### окно Transcript:
 
 ```Smalltalk
 Transcript clear.                        "clear to transcript window"
@@ -98,7 +98,7 @@ Transcript cr.                           "carriage return / linefeed"
 Transcript endEntry.                     "flush the output buffer"
 ```
 
-#### Assignment:
+#### Присвоение значений переменным:
 
 ```Smalltalk
 | x y |
@@ -118,7 +118,7 @@ y := x deepCopy.                  "copy object and instance vars"
 y := x veryDeepCopy.              "complete tree copy using a dictionary"
 ```
 
-#### Constants:
+#### Константы:
 
 ```Smalltalk
 | b |
@@ -139,7 +139,7 @@ x := #(3 2 1).            "array constants"
 x := #('abc' 2 $a).       "mixing of types allowed"
 ```
 
-#### Booleans:
+#### Булевы операции:
 
 ```Smalltalk
 | b x y |
@@ -178,7 +178,7 @@ b := $A isUppercase.                   "test if upper case character"
 b := $A isLowercase.                   "test if lower case character"
 ```
 
-#### Arithmetic expressions:
+#### Арифметические выражения:
 
 ```Smalltalk
 | x |
@@ -235,7 +235,7 @@ x := Random new next; yourself. x next. "random number stream (0.0 to 1.0)"
 x := 100 atRandom.                      "quick random number"
 ```
 
-#### Bitwise Manipulation:
+#### Побитовая манипуляция:
 
 ```Smalltalk
 | b x |
@@ -252,7 +252,7 @@ b := 16rFF anyMask: 16r0F.          "test if any bits set in mask set in receive
 b := 16rFF noMask: 16r0F.           "test if all bits set in mask clear in receiver"
 ```
 
-#### Conversion:
+#### Преобразование:
 
 ```Smalltalk
 | x |
@@ -268,7 +268,7 @@ x := 15 printStringBase: 16.
 x := 15 storeStringBase: 16.
 ```
 
-### Blocks:
+### Блоки:
 
 * blocks are objects and may be assigned to a variable
 * value is last expression evaluated unless explicit return
@@ -288,7 +288,7 @@ Transcript show: (x value: 'First' value: 'Second'); cr.    "use block with argu
 "x := [ | z | z := 1.]. *** localvars not available in squeak blocks"
 ```
 
-### Method calls:
+### Вызовы методов:
 
 * unary methods are messages with no arguments
 * binary methods
@@ -317,7 +317,7 @@ Transcript                                    "Cascading - send multiple message
 x := 3 + 2; * 100.                            "result=300. Sends message to same receiver (3)"
 ```
 
-### Conditional Statements:
+### Условные выражения:
 
 ```Smalltalk
 | x |
@@ -358,7 +358,7 @@ switch at: $C put: [Transcript show: 'Case C'; cr].
 result := (switch at: $B) value.
 ```
 
-### Iteration statements:
+### Итерационные выражения (циклы):
 
 ```Smalltalk
 | x y |
@@ -371,9 +371,9 @@ x timesRepeat: [y := y * 2].                     "times repeat loop (i := 1 to x
 #(5 4 3) do: [:a | x := x + a].                  "iterate over array elements"
 ```
 
-### Types
+### Стандартные типы
 
-#### Character:
+#### `Character`: буква
 
 ```Smalltalk
 | x y |
@@ -394,7 +394,7 @@ b := $A <= $B.                   "comparison"
 y := $A max: $B.
 ```
 
-#### Symbol:
+#### `Symbol`: символ
 
 ```Smalltalk
 | b x y |
@@ -417,7 +417,7 @@ y := x asBag.                                     "convert symbol to bag collect
 y := x asSet.                                     "convert symbol to set collection"
 ```
 
-#### String:
+#### `String`: строка
 
 ```Smalltalk
 | b x y |
@@ -448,7 +448,7 @@ y := x asSet.                                     "convert string to set collect
 y := x shuffled.                                  "randomly shuffle string"
 ```
 
-#### Array:
+#### `Array`: массив постоянной длины
 
 Fixed length collection - ByteArray: Array limited to byte elements (0-255) - WordArray: Array limited to word elements (0-2^32)
 
@@ -492,9 +492,9 @@ y := x asBag.                                    "convert to bag collection"
 y := x asSet.                                    "convert to set collection"
 ```
 
-#### OrderedCollection:
+#### `OrderedCollection`: упорядоченный конктейнер
 
-acts like an expandable array
+работает как массив изменяемой длины
 
 ```Smalltalk
 | b x y sum max |
@@ -540,7 +540,7 @@ y := x asBag.                                    "convert to bag collection"
 y := x asSet.                                    "convert to set collection"
 ```
 
-#### SortedCollection:
+#### `SortedCollection`: контейнер с сортировкой
 
 like OrderedCollection except order of elements determined by sorting criteria
 
@@ -587,9 +587,9 @@ y := x asBag.                                       "convert to bag collection"
 y := x asSet.                                       "convert to set collection"
 ```
 
-#### Bag:
+#### `Bag`: чумадан
 
-like OrderedCollection except elements are in no particular order
+как `OrderedCollection` но без фиксации порядка элементов
 
 ```Smalltalk
 | b x y sum max |
@@ -621,11 +621,11 @@ y := x asBag.                                     "convert to bag collection"
 y := x asSet.                                     "convert to set collection"
 ```
 
-#### Set:
+#### `Set`:
 
-like Bag except duplicates not allowed
+как `Bag` но все элементы уникальны (не дублируются)
 
-#### IdentitySet:
+#### `IdentitySet`:
 
 uses identity test (== rather than =)
 
@@ -658,7 +658,7 @@ y := x asBag.                                    "convert to bag collection"
 y := x asSet.                                    "convert to set collection"
 ```
 
-#### Interval:
+#### `Interval`: интервал значений
 
 ```Smalltalk
 | b x y sum max |
@@ -689,7 +689,7 @@ y := x asBag.                                     "convert to bag collection"
 y := x asSet.                                     "convert to set collection"
 ```
 
-#### Associations:
+#### `Associations`: единичная ассоциация
 
 ```Smalltalk
 | x y |
@@ -698,9 +698,9 @@ y := x key.
 y := x value.
 ```
 
-#### Dictionary:
+#### `Dictionary`: словарь
 
-#### IdentityDictionary:
+#### `IdentityDictionary`:
 
 uses identity test (== rather than =)
 
@@ -770,7 +770,7 @@ Smalltalk removeKey: #CMRGlobal ifAbsent: [].         "remove entry from Smallta
 Smalltalk removeKey: #CMRDictionary ifAbsent: [].     "remove user dictionary from Smalltalk dictionary"
 ```
 
-#### Internal Stream:
+#### `Stream`: внутренний поток
 
 ```Smalltalk
 | b x ios |
@@ -799,7 +799,7 @@ x := ios contents.
 b := ios atEnd.
 ```
 
-#### FileStream:
+#### `FileStream`: поток в файловой системе
 
 ```Smalltalk
 | b x ios |
@@ -820,7 +820,7 @@ b := ios atEnd.
 ios close.
 ```
 
-#### Date:
+#### `Date`: дата
 
 ```Smalltalk
 | x y |
@@ -855,7 +855,7 @@ y := x printFormat: #(2 1 3 $/ 1 1).            "print formatted date"
 b := (x <= Date today).                         "comparison"
 ```
 
-#### Time:
+#### `Time`: время
 
 ```Smalltalk
 | x y |
@@ -876,7 +876,7 @@ x := Time millisecondsToRun: [                      "timing facility"
 b := (x <= Time now).                               "comparison"
 ```
 
-#### Point:
+#### `Point`: 2D точка
 
 ```Smalltalk
 | x y |
@@ -902,13 +902,13 @@ x := 200@100 min: 50@200.                "min x and y"
 x := 20@5 dotProduct: 10@2.              "sum of product (x1*x2 + y1*y2)"
 ```
 
-#### Rectangle:
+#### `Rectangle`: прямоугольник
 
 ```Smalltalk
 Rectangle fromUser.
 ```
 
-#### Pen:
+#### `Pen`: карандаш
 
 ```Smalltalk
 | myPen |
