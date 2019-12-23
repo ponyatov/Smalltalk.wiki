@@ -73,15 +73,15 @@ Taken from [Smalltalk Cheatsheet](http://www.angelfire.com/tx4/cus/notes/smallta
 * Class Instance: unique to each instance of a class. Too commonly confused with class variables
 * Instance Variables: unique to each instance of a class
 
-```
+```Smalltalk
 "Comments are enclosed in quotes and may be arbitrary length"
 ```
-```
+```Smalltalk
 "Period (.) is the statement separator. Not required on last line of a method"
 ```
 #### Transcript:
 
-```
+```Smalltalk
 Transcript clear.                        "clear to transcript window"
 Transcript show: 'Hello World'.          "output string in transcript window"
 Transcript nextPutAll: 'Hello World'.    "output string in transcript window"
@@ -96,7 +96,7 @@ Transcript endEntry.                     "flush the output buffer"
 
 #### Assignment:
 
-```
+```Smalltalk
 | x y |
 x _ 4.                            "assignment (Squeak) <-"
 x := 5.                           "assignment"
@@ -116,7 +116,7 @@ y := x veryDeepCopy.              "complete tree copy using a dictionary"
 
 #### Constants:
 
-```
+```Smalltalk
 | b |
 b := true.                "true constant"
 b := false.               "false constant"
@@ -137,7 +137,7 @@ x := #('abc' 2 $a).       "mixing of types allowed"
 
 #### Booleans:
 
-```
+```Smalltalk
 | b x y |
 x := 1. y := 2.
 b := (x = y).                         "equals"
