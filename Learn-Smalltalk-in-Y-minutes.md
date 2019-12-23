@@ -4,7 +4,7 @@
 
 * Smalltalk - это полностью объектно-ориентированный (чистое ООП), динамически типизированный, рефлексивный язык программирования без «необъектных» типов.
 * Smalltalk был создан как язык для поддержки «нового мира» компьютеров, примером которого является «симбиоз человека с компьютером».
-* Он был разработан и создан частично для использования в образовательных целях, больше для [конструктивистского обучения](https://moodlearn.ru/mod/page/view.php?id=419), в группе исследований обучения (LRG) Xerox PARC ([Алан Кей](https://ru.wikipedia.org/wiki/%D0%9A%D1%8D%D0%B9,_%D0%90%D0%BB%D0%B0%D0%BD_%D0%9A%D1%91%D1%80%D1%82%D0%B8%D1%81), [Дэн Ингаллс](https://en.wikipedia.org/wiki/Dan_Ingalls), [Адель Голдберг](https://en.wikipedia.org/wiki/Adele_Goldberg_(computer_scientist)), [Тед Келер](https://en.wikipedia.org/wiki/Ted_Kaehler), [Скотт Уоллес](https://wiki.squeak.org/squeak/387) и другие) в 1970-х годах.
+* Он был разработан и создан частично для использования в образовательных целях, больше для [конструктивистского обучения](https://moodlearn.ru/mod/page/view.php?id=419), в группе исследований обучения (LRG? Learning Research Group) [Xerox PARC](https://ru.wikipedia.org/wiki/Xerox_PARC) ([Алан Кей](https://ru.wikipedia.org/wiki/%D0%9A%D1%8D%D0%B9,_%D0%90%D0%BB%D0%B0%D0%BD_%D0%9A%D1%91%D1%80%D1%82%D0%B8%D1%81), [Дэн Ингаллс](https://en.wikipedia.org/wiki/Dan_Ingalls), [Адель Голдберг](https://en.wikipedia.org/wiki/Adele_Goldberg_(computer_scientist)), [Тед Келер](https://en.wikipedia.org/wiki/Ted_Kaehler), [Скотт Уоллес](https://wiki.squeak.org/squeak/387) и другие) в 1970-х годах.
 
 Feedback highly appreciated! Reach me at [@jigyasa_grover](https://twitter.com/jigyasa_grover) or send me an e-mail at grover.jigyasa1@gmail.com.
 
