@@ -8,12 +8,12 @@
 
 Feedback highly appreciated! Reach me at [@jigyasa_grover](https://twitter.com/jigyasa_grover) or send me an e-mail at grover.jigyasa1@gmail.com.
 
-## The Basics
-### Everything is an object
+## Основы
+### Всё есть объект
 
-Yes, everything. Integers are instances of one of the numeric classes. Classes are instances of the class Metaclass and are just as manipulable as any other object. All classes are part of a single class tree; no disjoint class trees. Stack frames are objects and can be manipulated, which is how the debugger works. There are no pointers into memory locations that you can dereference and mess with.
+Да, всё. Целые числа являются экземплярами одного из числовых классов. Классы являются экземплярами класса `Metaclass` и так же управляемы сообщениями, как и любой другой объект. Все классы являются частью одного дерева классов; нет непересекающихся деревьев классов. Кадры стека являются объектами и ими можно манипулировать, именно так и работает отладчик. Нет указателей на адреса в памяти, которые вы можете разыменовать и увязнуть в них.
 
-### Functions are not called; messages are sent to objects
+### Функции не вызываются, их нет; объектам отправляются сообщения, которые активируют методы
 
 * Work is done by sending messages to objects, which decide how to respond to that message and run a method as a result, which eventually returns some object to the original message sending code.
 * The system knows the class of the object receiving a message and looks up the message in that class’s list of methods. If it is not found, the lookup continues in the super class until either it is found or the root of the classes is reached and there is still no relevant method.
@@ -21,15 +21,19 @@ Yes, everything. Integers are instances of one of the numeric classes. Classes a
 * If no suitable method is found an exception is raised, which typically results in a user interface notifier to tell the user that the message was not understood. It is entirely possible to catch the exception and do something to fix the problem, which might range from ‘ignore it’ to ‘load some new packages for this class and try again’.
 * A method (more strictly an instance of the class CompiledMethod) is a chunk of Smalltalk code that has been compiled into bytecodes. Executing methods start at the beginning and return to the sender when a return is encountered (we use ^ to signify ‘return the follwing object’) or the end of the code is reached, in which case the current object running the code is returned.
 
-### Simple syntax
+### Простой синтаксис
 
-Smalltalk has a simple syntax with very few rules. The most basic operation is to send a message to an object anObject aMessage
+Smalltalk имеет очень простой синтаксис, полное описание которого полностью умещается на почтовой открытке.
+Самая основная операция -- отправить сообщение объекту: `anObject aMessage`.
 
-There are three sorts of messages - unary - a single string that may be several words conjoined in what we call camelcase form, with no arguments. For example ‘size’, ‘reverseBytes’, ‘convertToLargerFormatPixels’ - binary - a small set of symbols of the sort often used for arithmetic operations in most languages, requiring a single argument. For example ‘+’, ‘//’, ‘@’. We do not use traditional arithmetic precedence, something to keep an eye on. - keyword - the general form where multiple arguments can be passed. As with the unary form we use camelcase to join words together but arguments are inserted in the midst of the message with colons used to separate them lexically. For example ‘setTemperature:’, ‘at:put:’, ‘drawFrom:to:lineWidth:fillColor:’
+There are three sorts of messages 
+* - unary - a single string that may be several words conjoined in what we call camelcase form, with no arguments. For example ‘`size`’, ‘`reverseBytes`’, ‘`convertToLargerFormatPixels`’ 
+* - binary - a small set of symbols of the sort often used for arithmetic operations in most languages, requiring a single argument. For example ‘`+`’, ‘`//`’, ‘`@`’. We do not use traditional arithmetic precedence, something to keep an eye on. 
+* - keyword - the general form where multiple arguments can be passed. As with the unary form we use camelcase to join words together but arguments are inserted in the midst of the message with colons used to separate them lexically. For example ‘`setTemperature:`’, ‘`at:put:`’, ‘`drawFrom:to:lineWidth:fillColor:`’
 
-#### An example
+#### Пример
 
-result := myObject doSomethingWith: thatObject We are sending the message ‘doSomethingWith:’ to myObject. This happens to be a message that has a single argument but that’s not important yet. ‘myObject’ is a ‘MyExampleClass’ instance so the system looks at the list of messages understood by MyExampleClass - beClever - doWierdThing: - doSomethingWith
+`result := myObject doSomethingWith: thatObject` We are sending the message ‘`doSomethingWith:`’ to `myObject`. This happens to be a message that has a single argument but that’s not important yet. ‘`myObject`’ is a ‘`MyExampleClass`’ instance so the system looks at the list of messages understood by `MyExampleClass - beClever - doWierdThing: - doSomethingWith`
 
 In searching we see what initially looks like a match - but no, it lacks the final colon. So we find the super class of MyExampleClass - BigExampleClass. Which has a list of known messages of its own - beClever - doSomethingWith: - buildCastleInAir - annoyUserByDoing:
 
