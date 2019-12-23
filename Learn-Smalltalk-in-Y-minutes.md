@@ -583,3 +583,40 @@ y := x asBag.                                       "convert to bag collection"
 y := x asSet.                                       "convert to set collection"
 ```
 
+#### Bag:
+
+like OrderedCollection except elements are in no particular order
+
+```
+| b x y sum max |
+x := Bag with: 4 with: 3 with: 2 with: 1.        "create collection with up to 4 elements"
+x := Bag new.                                    "allocate collection"
+x add: 4; add: 3; add: 1; add: 2; yourself.      "add element to collection"
+x add: 3 withOccurrences: 2.                     "add multiple copies to collection"
+y := x addAll: #(7 8 9).                         "add multiple elements to collection"
+y := x removeAll: #(7 8 9).                      "remove multiple elements from collection"
+y := x remove: 4 ifAbsent: [].                   "remove element from collection"
+b := x isEmpty.                                  "test if empty"
+y := x size.                                     "number of elements"
+b := x includes: 3.                              "test if element is in collection"
+y := x occurrencesOf: 3.                         "number of times object in collection"
+x do: [:a | Transcript show: a printString; cr]. "iterate over the collection"
+b := x conform: [:a | (a >= 1) & (a <= 4)].      "test if all elements meet condition"
+y := x select: [:a | a > 2].                     "return collection of elements that pass test"
+y := x reject: [:a | a < 2].                     "return collection of elements that fail test"
+y := x collect: [:a | a + a].                    "transform each element for new collection"
+y := x detect: [:a | a > 3] ifNone: [].          "find position of first element that passes test"
+sum := 0. x do: [:a | sum := sum + a]. sum.      "sum elements"
+sum := x inject: 0 into: [:a :c | a + c].        "sum elements"
+max := x inject: 0 into: [:a :c | (a > c)        "find max element in collection"
+   ifTrue: [a]
+   ifFalse: [c]].
+y := x asOrderedCollection.                       "convert to ordered collection"
+y := x asSortedCollection.                        "convert to sorted collection"
+y := x asBag.                                     "convert to bag collection"
+y := x asSet.                                     "convert to set collection"
+```
+
+#### Set:
+
+like Bag except duplicates not allowed
