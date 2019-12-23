@@ -292,22 +292,22 @@ x := 15 storeStringBase: 16.
 
 ### Блоки:
 
-* blocks are objects and may be assigned to a variable
-* value is last expression evaluated unless explicit return
-* blocks may be nested
-* specification [ arguments | | localvars | expressions ]
-* Squeak does not currently support localvars in blocks
-* max of three arguments allowed
-* ^expression terminates block & method (exits all nested blocks)
-* blocks intended for long term storage should not contain ^
+* блоки являются объектами и могут быть присвоены переменной
+* значением является последнее вычисленное выражение, если не было указано явно
+* блоки могут быть вложенными
+* определение `[ <аргументы> || <локальные переменные> | <выражения> ]`
+* Squeak не поддерживает локальные переменные в блоках
+* разрешено максимум три аргумента блока
+* `^expression` завершает блок и метод (выходит из всех вложенных блоков)
+* блоки, предназначенные для длительного хранения, не должны содержать `^`
 
 ```Smalltalk
 | x y z |
-x := [ y := 1. z := 2. ]. x value.                          "simple block usage"
-x := [ :argOne :argTwo |   argOne, ' and ' , argTwo.].      "set up block with argument passing"
-Transcript show: (x value: 'First' value: 'Second'); cr.    "use block with argument passing"
+x := [ y := 1. z := 2. ]. x value.                          "простое использование блока"
+x := [ :argOne :argTwo |   argOne, ' and ' , argTwo.].      "блок с передачей аргументов"
+Transcript show: (x value: 'First' value: 'Second'); cr.    "использовать блок с передачей аргументов"
 
-"x := [ | z | z := 1.]. *** localvars not available in squeak blocks"
+"x := [ | z | z := 1.]. *** squeak не умеет переменные блока "
 ```
 
 ### Вызовы методов:
