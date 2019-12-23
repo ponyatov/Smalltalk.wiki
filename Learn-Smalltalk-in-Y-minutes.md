@@ -385,12 +385,12 @@ result := (switch at: $B) value.
 ```Smalltalk
 | x y |
 x := 4. y := 1.
-[x > 0] whileTrue: [x := x - 1. y := y * 2].     "while true loop"
-[x >= 4] whileFalse: [x := x + 1. y := y * 2].   "while false loop"
-x timesRepeat: [y := y * 2].                     "times repeat loop (i := 1 to x)"
-1 to: x do: [:a | y := y * 2].                   "for loop"
-1 to: x by: 2 do: [:a | y := y / 2].             "for loop with specified increment"
-#(5 4 3) do: [:a | x := x + a].                  "iterate over array elements"
+[x > 0] whileTrue: [x := x - 1. y := y * 2].     "цикл while true"
+[x >= 4] whileFalse: [x := x + 1. y := y * 2].   "цикл while false"
+x timesRepeat: [y := y * 2].                     "повтор x раз (i := 1 to x)"
+1 to: x do: [:a | y := y * 2].                   "цикл for"
+1 to: x by: 2 do: [:a | y := y / 2].             "цикл for с указанным инкрементом"
+#(5 4 3) do: [:a | x := x + a].                  "итератор по элементам контейнера"
 ```
 
 ### Стандартные типы
