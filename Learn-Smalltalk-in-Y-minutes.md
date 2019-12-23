@@ -1028,7 +1028,7 @@ Most Smalltalks are either free as in OSS or have a free downloadable version wi
 * [Smalltalk, Objects, and Design](https://books.google.co.in/books?id=W8_Une9cbbgC&printsec=frontcover&dq=smalltalk&hl=en&sa=X&ved=0CCIQ6AEwAWoVChMIw63Vo6CpyAIV0HGOCh3S2Alf#v=onepage&q=smalltalk&f=false)
 * [Smalltalk: An Introduction to Application Development Using VisualWorks](https://books.google.co.in/books?id=zalQAAAAMAAJ&q=smalltalk&dq=smalltalk&hl=en&sa=X&ved=0CCgQ6AEwAmoVChMIw63Vo6CpyAIV0HGOCh3S2Alf/)
 
-Got a suggestion? A correction, perhaps? Open an Issue on the Github Repo, or make a pull request yourself!
+Got a suggestion? A correction, perhaps? [Open an Issue](https://github.com/adambard/learnxinyminutes-docs/issues/new) on the Github Repo, or make a [pull request](https://github.com/adambard/learnxinyminutes-docs/edit/master/smalltalk.html.markdown) yourself!
 
-Originally contributed by Jigyasa Grover, and updated by 6 contributor(s).
+Originally contributed by Jigyasa Grover, and updated by [6 contributor(s)](https://github.com/adambard/learnxinyminutes-docs/blame/master/smalltalk.html.markdown).
 ```
