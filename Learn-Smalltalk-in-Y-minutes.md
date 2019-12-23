@@ -367,3 +367,219 @@ x timesRepeat: [y := y * 2].                     "times repeat loop (i := 1 to x
 #(5 4 3) do: [:a | x := x + a].                  "iterate over array elements"
 ```
 
+### Types
+
+#### Character:
+
+```
+| x y |
+x := $A.                         "character assignment"
+y := x isLowercase.              "test if lower case"
+y := x isUppercase.              "test if upper case"
+y := x isLetter.                 "test if letter"
+y := x isDigit.                  "test if digit"
+y := x isAlphaNumeric.           "test if alphanumeric"
+y := x isSeparator.              "test if separator char"
+y := x isVowel.                  "test if vowel"
+y := x digitValue.               "convert to numeric digit value"
+y := x asLowercase.              "convert to lower case"
+y := x asUppercase.              "convert to upper case"
+y := x asciiValue.               "convert to numeric ascii value"
+y := x asString.                 "convert to string"
+b := $A <= $B.                   "comparison"
+y := $A max: $B.
+```
+
+#### Symbol:
+
+```
+| b x y |
+x := #Hello.                                      "symbol assignment"
+y := 'String', 'Concatenation'.                   "symbol concatenation (result is string)"
+b := x isEmpty.                                   "test if symbol is empty"
+y := x size.                                      "string size"
+y := x at: 2.                                     "char at location"
+y := x copyFrom: 2 to: 4.                         "substring"
+y := x indexOf: $e ifAbsent: [0].                 "first position of character within string"
+x do: [:a | Transcript show: a printString; cr].  "iterate over the string"
+b := x conform: [:a | (a >= $a) & (a <= $z)].     "test if all elements meet condition"
+y := x select: [:a | a > $a].                     "return all elements that meet condition"
+y := x asString.                                  "convert symbol to string"
+y := x asText.                                    "convert symbol to text"
+y := x asArray.                                   "convert symbol to array"
+y := x asOrderedCollection.                       "convert symbol to ordered collection"
+y := x asSortedCollection.                        "convert symbol to sorted collection"
+y := x asBag.                                     "convert symbol to bag collection"
+y := x asSet.                                     "convert symbol to set collection"
+```
+
+#### String:
+
+```
+| b x y |
+x := 'This is a string'.                           "string assignment"
+x := 'String', 'Concatenation'.                    "string concatenation"
+b := x isEmpty.                                    "test if string is empty"
+y := x size.                                       "string size"
+y := x at: 2.                                      "char at location"
+y := x copyFrom: 2 to: 4.                          "substring"
+y := x indexOf: $a ifAbsent: [0].                  "first position of character within string"
+x := String new: 4.                                "allocate string object"
+x                                                  "set string elements"
+   at: 1 put: $a;
+   at: 2 put: $b;
+   at: 3 put: $c;
+   at: 4 put: $e.
+x := String with: $a with: $b with: $c with: $d.  "set up to 4 elements at a time"
+x do: [:a | Transcript show: a printString; cr].  "iterate over the string"
+b := x conform: [:a | (a >= $a) & (a <= $z)].     "test if all elements meet condition"
+y := x select: [:a | a > $a].                     "return all elements that meet condition"
+y := x asSymbol.                                  "convert string to symbol"
+y := x asArray.                                   "convert string to array"
+x := 'ABCD' asByteArray.                          "convert string to byte array"
+y := x asOrderedCollection.                       "convert string to ordered collection"
+y := x asSortedCollection.                        "convert string to sorted collection"
+y := x asBag.                                     "convert string to bag collection"
+y := x asSet.                                     "convert string to set collection"
+y := x shuffled.                                  "randomly shuffle string"
+```
+
+#### Array:
+
+Fixed length collection - ByteArray: Array limited to byte elements (0-255) - WordArray: Array limited to word elements (0-2^32)
+
+```
+| b x y sum max |
+x := #(4 3 2 1).                                 "constant array"
+x := Array with: 5 with: 4 with: 3 with: 2.      "create array with up to 4 elements"
+x := Array new: 4.                               "allocate an array with specified size"
+x                                                "set array elements"
+   at: 1 put: 5;
+   at: 2 put: 4;
+   at: 3 put: 3;
+   at: 4 put: 2.
+b := x isEmpty.                                  "test if array is empty"
+y := x size.                                     "array size"
+y := x at: 4.                                    "get array element at index"
+b := x includes: 3.                              "test if element is in array"
+y := x copyFrom: 2 to: 4.                        "subarray"
+y := x indexOf: 3 ifAbsent: [0].                 "first position of element within array"
+y := x occurrencesOf: 3.                         "number of times object in collection"
+x do: [:a | Transcript show: a printString; cr]. "iterate over the array"
+b := x conform: [:a | (a >= 1) & (a <= 4)].      "test if all elements meet condition"
+y := x select: [:a | a > 2].                     "return collection of elements that pass test"
+y := x reject: [:a | a < 2].                     "return collection of elements that fail test"
+y := x collect: [:a | a + a].                    "transform each element for new collection"
+y := x detect: [:a | a > 3] ifNone: [].          "find position of first element that passes test"
+sum := 0. x do: [:a | sum := sum + a]. sum.      "sum array elements"
+sum := 0. 1 to: (x size) 
+            do: [:a | sum := sum + (x at: a)].   "sum array elements"
+sum := x inject: 0 into: [:a :c | a + c].        "sum array elements"
+max := x inject: 0 into: [:a :c | (a > c)        "find max element in array"
+   ifTrue: [a]
+   ifFalse: [c]].
+y := x shuffled.                                 "randomly shuffle collection"
+y := x asArray.                                  "convert to array"
+"y := x asByteArray."                            "note: this instruction not available on Squeak"
+y := x asWordArray.                              "convert to word array"
+y := x asOrderedCollection.                      "convert to ordered collection"
+y := x asSortedCollection.                       "convert to sorted collection"
+y := x asBag.                                    "convert to bag collection"
+y := x asSet.                                    "convert to set collection"
+```
+
+#### OrderedCollection:
+
+acts like an expandable array
+
+```
+| b x y sum max |
+x := OrderedCollection 
+     with: 4 with: 3 with: 2 with: 1.            "create collection with up to 4 elements"
+x := OrderedCollection new.                      "allocate collection"
+x add: 3; add: 2; add: 1; add: 4; yourself.      "add element to collection"
+y := x addFirst: 5.                              "add element at beginning of collection"
+y := x removeFirst.                              "remove first element in collection"
+y := x addLast: 6.                               "add element at end of collection"
+y := x removeLast.                               "remove last element in collection"
+y := x addAll: #(7 8 9).                         "add multiple elements to collection"
+y := x removeAll: #(7 8 9).                      "remove multiple elements from collection"
+x at: 2 put: 3.                                  "set element at index"
+y := x remove: 5 ifAbsent: [].                   "remove element from collection"
+b := x isEmpty.                                  "test if empty"
+y := x size.                                     "number of elements"
+y := x at: 2.                                    "retrieve element at index"
+y := x first.                                    "retrieve first element in collection"
+y := x last.                                     "retrieve last element in collection"
+b := x includes: 5.                              "test if element is in collection"
+y := x copyFrom: 2 to: 3.                        "subcollection"
+y := x indexOf: 3 ifAbsent: [0].                 "first position of element within collection"
+y := x occurrencesOf: 3.                         "number of times object in collection"
+x do: [:a | Transcript show: a printString; cr]. "iterate over the collection"
+b := x conform: [:a | (a >= 1) & (a <= 4)].      "test if all elements meet condition"
+y := x select: [:a | a > 2].                     "return collection of elements that pass test"
+y := x reject: [:a | a < 2].                     "return collection of elements that fail test"
+y := x collect: [:a | a + a].                    "transform each element for new collection"
+y := x detect: [:a | a > 3] ifNone: [].          "find position of first element that passes test"
+sum := 0. x do: [:a | sum := sum + a]. sum.      "sum elements"
+sum := 0. 1 to: (x size) 
+            do: [:a | sum := sum + (x at: a)].   "sum elements"
+sum := x inject: 0 into: [:a :c | a + c].        "sum elements"
+max := x inject: 0 into: [:a :c | (a > c)        "find max element in collection"
+   ifTrue: [a]
+   ifFalse: [c]].
+y := x shuffled.                                 "randomly shuffle collection"
+y := x asArray.                                  "convert to array"
+y := x asOrderedCollection.                      "convert to ordered collection"
+y := x asSortedCollection.                       "convert to sorted collection"
+y := x asBag.                                    "convert to bag collection"
+y := x asSet.                                    "convert to set collection"
+```
+
+#### SortedCollection:
+
+like OrderedCollection except order of elements determined by sorting criteria
+
+```
+| b x y sum max |
+x := SortedCollection 
+     with: 4 with: 3 with: 2 with: 1.              "create collection with up to 4 elements"
+x := SortedCollection new.                         "allocate collection"
+x := SortedCollection sortBlock: [:a :c | a > c].  "set sort criteria"
+x add: 3; add: 2; add: 1; add: 4; yourself.        "add element to collection"
+y := x addFirst: 5.                                "add element at beginning of collection"
+y := x removeFirst.                                "remove first element in collection"
+y := x addLast: 6.                                 "add element at end of collection"
+y := x removeLast.                                 "remove last element in collection"
+y := x addAll: #(7 8 9).                           "add multiple elements to collection"
+y := x removeAll: #(7 8 9).                        "remove multiple elements from collection"
+y := x remove: 5 ifAbsent: [].                     "remove element from collection"
+b := x isEmpty.                                    "test if empty"
+y := x size.                                       "number of elements"
+y := x at: 2.                                      "retrieve element at index"
+y := x first.                                      "retrieve first element in collection"
+y := x last.                                       "retrieve last element in collection"
+b := x includes: 4.                                "test if element is in collection"
+y := x copyFrom: 2 to: 3.                          "subcollection"
+y := x indexOf: 3 ifAbsent: [0].                   "first position of element within collection"
+y := x occurrencesOf: 3.                           "number of times object in collection"
+x do: [:a | Transcript show: a printString; cr].   "iterate over the collection"
+b := x conform: [:a | (a >= 1) & (a <= 4)].        "test if all elements meet condition"
+y := x select: [:a | a > 2].                       "return collection of elements that pass test"
+y := x reject: [:a | a < 2].                       "return collection of elements that fail test"
+y := x collect: [:a | a + a].                      "transform each element for new collection"
+y := x detect: [:a | a > 3] ifNone: [].            "find position of first element that passes test"
+sum := 0. x do: [:a | sum := sum + a]. sum.        "sum elements"
+sum := 0. 1 to: (x size) 
+            do: [:a | sum := sum + (x at: a)].     "sum elements"
+sum := x inject: 0 into: [:a :c | a + c].          "sum elements"
+max := x inject: 0 into: [:a :c | (a > c)          "find max element in collection"
+   ifTrue: [a]
+   ifFalse: [c]].
+y := x asArray.                                     "convert to array"
+y := x asOrderedCollection.                         "convert to ordered collection"
+y := x asSortedCollection.                          "convert to sorted collection"
+y := x asBag.                                       "convert to bag collection"
+y := x asSet.                                       "convert to set collection"
+```
+
