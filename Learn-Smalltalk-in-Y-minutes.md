@@ -4,9 +4,11 @@
 
 * Smalltalk - это полностью объектно-ориентированный (чистое ООП), динамически типизированный, рефлексивный язык программирования без «необъектных» типов.
 * Smalltalk был создан как язык для поддержки «нового мира» компьютеров, примером которого является «симбиоз человека с компьютером».
-* Он был разработан и создан частично для использования в образовательных целях, больше для [конструктивистского обучения](https://moodlearn.ru/mod/page/view.php?id=419), в группе исследований обучения (LRG? Learning Research Group) [Xerox PARC](https://ru.wikipedia.org/wiki/Xerox_PARC) ([Алан Кей](https://ru.wikipedia.org/wiki/%D0%9A%D1%8D%D0%B9,_%D0%90%D0%BB%D0%B0%D0%BD_%D0%9A%D1%91%D1%80%D1%82%D0%B8%D1%81), [Дэн Ингаллс](https://en.wikipedia.org/wiki/Dan_Ingalls), [Адель Голдберг](https://en.wikipedia.org/wiki/Adele_Goldberg_(computer_scientist)), [Тед Келер](https://en.wikipedia.org/wiki/Ted_Kaehler), [Скотт Уоллес](https://wiki.squeak.org/squeak/387) и другие) в 1970-х годах.
+* Он был разработан и создан частично для использования в образовательных целях, больше для [конструктивистского обучения](https://moodlearn.ru/mod/page/view.php?id=419), в группе исследований обучения (LRG, Learning Research Group) [Xerox PARC](https://www.parc.com/about-parc/parc-history) ([Алан Кей](https://ru.wikipedia.org/wiki/%D0%9A%D1%8D%D0%B9,_%D0%90%D0%BB%D0%B0%D0%BD_%D0%9A%D1%91%D1%80%D1%82%D0%B8%D1%81), [Дэн Ингаллс](https://en.wikipedia.org/wiki/Dan_Ingalls), [Адель Голдберг](https://en.wikipedia.org/wiki/Adele_Goldberg_(computer_scientist)), [Тед Келер](https://en.wikipedia.org/wiki/Ted_Kaehler), [Скотт Уоллес](https://wiki.squeak.org/squeak/387) и другие) в 1970-х годах.
 
-Feedback highly appreciated! Reach me at [@jigyasa_grover](https://twitter.com/jigyasa_grover) or send me an e-mail at grover.jigyasa1@gmail.com.
+Обратная связь высоко ценится! Связаться с автором англоязычного оригинала: [@jigyasa_grover](https://twitter.com/jigyasa_grover) или отправьте ему письмо на grover.jigyasa1@gmail.com.
+
+проект по продвижению Smalltalk/Pharo: https://github.com/ponyatov/Smalltalk
 
 ## Основы
 ### Всё есть объект
@@ -1069,4 +1071,4 @@ Most Smalltalks are either free as in OSS or have a free downloadable version wi
 
 Автор [англоязычного оригинала](https://learnxinyminutes.com/docs/smalltalk/) **Jigyasa Grover**, и обновляется [шестью контрибуторами](https://github.com/adambard/learnxinyminutes-docs/blame/master/smalltalk.html.markdown).
 
-[Перевод](https://github.com/ponyatov/Smalltalk/wiki/Learn-Smalltalk-in-Y-minutes) и проект по русификации Smalltalk/Pharo: https://github.com/ponyatov/Smalltalk
+[Перевод](https://github.com/ponyatov/Smalltalk/wiki/Learn-Smalltalk-in-Y-minutes) и проект по продвижению Smalltalk/Pharo: https://github.com/ponyatov/Smalltalk
