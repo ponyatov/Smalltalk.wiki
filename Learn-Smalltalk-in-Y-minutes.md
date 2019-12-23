@@ -1067,7 +1067,7 @@ Most Smalltalks are either free as in OSS or have a free downloadable version wi
 
 Есть предложение? Возможно исправление? Для оригинального Smalltalk in Y minutes [откройте Issue](https://github.com/adambard/learnxinyminutes-docs/issues/new) в репе Github, или сделайте [pull request](https://github.com/adambard/learnxinyminutes-docs/edit/master/smalltalk.html.markdown) из собственной репы!
 
-Перевод и проект по русификации Smalltalk/Pharo: https://github.com/ponyatov/Smalltalk
+Автор [англоязычного оригинала](https://learnxinyminutes.com/docs/smalltalk/) **Jigyasa Grover**, и обновляется [шестью контрибуторами](https://github.com/adambard/learnxinyminutes-docs/blame/master/smalltalk.html.markdown).
 
-Автор [англоязычного оригинала](https://learnxinyminutes.com/docs/smalltalk/) **Jigyasa Grover**, и обновлеяется [шестью контрибуторами](https://github.com/adambard/learnxinyminutes-docs/blame/master/smalltalk.html.markdown).
-```
+<hr>
+Перевод и проект по русификации Smalltalk/Pharo: https://github.com/ponyatov/Smalltalk
