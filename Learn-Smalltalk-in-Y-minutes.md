@@ -86,18 +86,18 @@ doSomethingWith: argumentObject
 * локальные переменные (переменные экземпляра, временные внутри метода, аргументы метода и блока) обычно начинаются со строчных букв
 * зарезервированные имена: `nil`,` true`, `false`,` self`, `super` и` thisContext`
 
-### Область действия переменных:
+### Области видимости переменных:
 
-* Global: defined in a Dictionary named ‘Smalltalk’ and accessible by all objects in system
-* Special: (reserved) Smalltalk, super, self, true, false, & nil
-* Method Temporary: local to a method
-* Block Temporary: local to a block
-* Pool: variables in a Dictionary object, possibly shared with classes not directly related by inheritance
-* Method Parameters: automatic method temp vars that name the incoming parameters. Cannot be assigned to
-* Block Parameters: automatic block temp vars that name the incoming parameters. Cannot be assigned to
-* Class: shared with all instances of a class & its subclasses
-* Class Instance: unique to each instance of a class. Too commonly confused with class variables
-* Instance Variables: unique to each instance of a class
+* Глобальная: определен в словаре с именем `Smalltalk` и доступен для всех объектов в системе
+* Специальные: (зарезервированы) `Smalltalk`, `super`, `self`, `true`, `false` и `nil`
+* Временные в методе: локальные для метода
+* Временные в блоке: локальны для блока
+* Пул: переменные в объекте словаря `Dictionary`, возможно совместно используемые с классами, не имеющими прямого отношения через наследование
+* Параметры метода: автоматические временные переменные метода, которые называют входящие параметры. Присваивание недоступно.
+* Параметры блока: автоматические переменные блока, которые называют входящие параметры. Присваивание недоступно.
+* Класс: общие для всех экземпляров класса и его подклассов
+* Экземпляр класса: уникальны для каждого экземпляра класса. Очень часто путают с переменными класса
+* Переменные экземпляра: уникальны для каждого экземпляра класса
 
 ```Smalltalk
 " Комментарии заключены в кавычки и могут быть произвольной длины "
