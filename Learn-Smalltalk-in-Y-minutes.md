@@ -176,7 +176,7 @@ b := $A isLowercase.                   "test if lower case character"
 
 #### Arithmetic expressions:
 
-```st
+```Smalltalk
 | x |
 x := 6 + 3.                             "addition"
 x := 6 - 3.                             "subtraction"
