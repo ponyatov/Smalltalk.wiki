@@ -231,3 +231,139 @@ x := Random new next; yourself. x next. "random number stream (0.0 to 1.0)"
 x := 100 atRandom.                      "quick random number"
 ```
 
+#### Bitwise Manipulation:
+
+```
+| b x |
+x := 16rFF bitAnd: 16r0F.           "and bits"
+x := 16rF0 bitOr: 16r0F.            "or bits"
+x := 16rFF bitXor: 16r0F.           "xor bits"
+x := 16rFF bitInvert.               "invert bits"
+x := 16r0F bitShift: 4.             "left shift"
+x := 16rF0 bitShift: -4.            "right shift"
+"x := 16r80 bitAt: 7."              "bit at position (0|1) [!Squeak]"
+x := 16r80 highbit.                 "position of highest bit set"
+b := 16rFF allMask: 16r0F.          "test if all bits set in mask set in receiver"
+b := 16rFF anyMask: 16r0F.          "test if any bits set in mask set in receiver"
+b := 16rFF noMask: 16r0F.           "test if all bits set in mask clear in receiver"
+```
+
+#### Conversion:
+
+```
+| x |
+x := 3.99 asInteger.               "convert number to integer (truncates in Squeak)"
+x := 3.99 asFraction.              "convert number to fraction"
+x := 3 asFloat.                    "convert number to float"
+x := 65 asCharacter.               "convert integer to character"
+x := $A asciiValue.                "convert character to integer"
+x := 3.99 printString.             "convert object to string via printOn:"
+x := 3.99 storeString.             "convert object to string via storeOn:"
+x := 15 radix: 16.                 "convert to string in given base"
+x := 15 printStringBase: 16.
+x := 15 storeStringBase: 16.
+```
+
+### Blocks:
+
+* blocks are objects and may be assigned to a variable
+* value is last expression evaluated unless explicit return
+* blocks may be nested
+* specification [ arguments | | localvars | expressions ]
+* Squeak does not currently support localvars in blocks
+* max of three arguments allowed
+* ^expression terminates block & method (exits all nested blocks)
+* blocks intended for long term storage should not contain ^
+
+```
+| x y z |
+x := [ y := 1. z := 2. ]. x value.                          "simple block usage"
+x := [ :argOne :argTwo |   argOne, ' and ' , argTwo.].      "set up block with argument passing"
+Transcript show: (x value: 'First' value: 'Second'); cr.    "use block with argument passing"
+
+"x := [ | z | z := 1.]. *** localvars not available in squeak blocks"
+```
+
+### Method calls:
+
+* unary methods are messages with no arguments
+* binary methods
+* keyword methods are messages with selectors including colons standard categories/protocols:
+* initialize-release (methods called for new instance)
+* accessing (get/set methods)
+* testing (boolean tests - is)
+* comparing (boolean tests with parameter
+* displaying (gui related methods)
+* printing (methods for printing)
+* updating (receive notification of changes)
+* private (methods private to class)
+* instance-creation (class methods for creating instance)
+
+```
+| x |
+x := 2 sqrt.                                  "unary message"
+x := 2 raisedTo: 10.                          "keyword message"
+x := 194 * 9.                                 "binary message"
+Transcript show: (194 * 9) printString; cr.   "combination (chaining)"
+x := 2 perform: #sqrt.                        "indirect method invocation"
+Transcript                                    "Cascading - send multiple messages to receiver"
+   show: 'hello ';
+   show: 'world';
+   cr.
+x := 3 + 2; * 100.                            "result=300. Sends message to same receiver (3)"
+```
+
+### Conditional Statements:
+
+```
+| x |
+x > 10 ifTrue: [Transcript show: 'ifTrue'; cr].     "if then"
+x > 10 ifFalse: [Transcript show: 'ifFalse'; cr].   "if else"
+
+"if then else"
+x > 10                                                      
+   ifTrue: [Transcript show: 'ifTrue'; cr]
+   ifFalse: [Transcript show: 'ifFalse'; cr].
+
+"if else then"
+x > 10                                                      
+   ifFalse: [Transcript show: 'ifFalse'; cr]
+   ifTrue: [Transcript show: 'ifTrue'; cr].
+Transcript
+   show:
+      (x > 10
+         ifTrue: ['ifTrue']
+         ifFalse: ['ifFalse']);
+   cr.
+
+"nested if then else"
+Transcript                                                  
+   show:
+      (x > 10
+         ifTrue: [x > 5
+            ifTrue: ['A']
+            ifFalse: ['B']]
+         ifFalse: ['C']);
+   cr.
+
+"switch functionality"
+switch := Dictionary new.     
+switch at: $A put: [Transcript show: 'Case A'; cr].
+switch at: $B put: [Transcript show: 'Case B'; cr].
+switch at: $C put: [Transcript show: 'Case C'; cr].
+result := (switch at: $B) value.
+```
+
+### Iteration statements:
+
+```
+| x y |
+x := 4. y := 1.
+[x > 0] whileTrue: [x := x - 1. y := y * 2].     "while true loop"
+[x >= 4] whileFalse: [x := x + 1. y := y * 2].   "while false loop"
+x timesRepeat: [y := y * 2].                     "times repeat loop (i := 1 to x)"
+1 to: x do: [:a | y := y * 2].                   "for loop"
+1 to: x by: 2 do: [:a | y := y / 2].             "for loop with specified increment"
+#(5 4 3) do: [:a | x := x + a].                  "iterate over array elements"
+```
+
