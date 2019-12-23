@@ -312,31 +312,31 @@ Transcript show: (x value: 'First' value: 'Second'); cr.    "использов�
 
 ### Вызовы методов:
 
-* unary methods are messages with no arguments
-* binary methods
-* keyword methods are messages with selectors including colons standard categories/protocols:
-* initialize-release (methods called for new instance)
-* accessing (get/set methods)
-* testing (boolean tests - is)
-* comparing (boolean tests with parameter
-* displaying (gui related methods)
-* printing (methods for printing)
-* updating (receive notification of changes)
-* private (methods private to class)
-* instance-creation (class methods for creating instance)
+* унарные методы -- сообщения без аргументов
+* бинарные методы
+* keyword методы являются сообщения с селекторами разделенными двоеточием, включая стандартные категории/протоколы
+* `initialize` `release` (методы, вызываемые для нового экземпляра из `new`)
+* accessing: доступ (методы `get` / `set`)
+* testing: тестирование (булевы тесты -- `is...`)
+* comparing: сравнение (булевы тесты с параметром)
+* displaying: отображение (графические методы GUI)
+* printing: (методы для печати)
+* updating: обновление (получение уведомлений об изменениях)
+* private: (приватные методы для класса)
+* instance-creation: (методы класса для создания экземпляра)
 
 ```Smalltalk
 | x |
-x := 2 sqrt.                                  "unary message"
-x := 2 raisedTo: 10.                          "keyword message"
-x := 194 * 9.                                 "binary message"
-Transcript show: (194 * 9) printString; cr.   "combination (chaining)"
-x := 2 perform: #sqrt.                        "indirect method invocation"
-Transcript                                    "Cascading - send multiple messages to receiver"
+x := 2 sqrt.                                  "унарное сообщение"
+x := 2 raisedTo: 10.                          "keyword сообщение"
+x := 194 * 9.                                 "бинарное сообщение"
+Transcript show: (194 * 9) printString; cr.   "комбинация (цепочка сообщений)"
+x := 2 perform: #sqrt.                        "косвенный вызов метода"
+Transcript                                    "каскадирование - отправка сообщений одному получателю"
    show: 'hello ';
    show: 'world';
    cr.
-x := 3 + 2; * 100.                            "result=300. Sends message to same receiver (3)"
+x := 3 + 2; * 100.                            "result=300. два сообщения одному получателю (3)"
 ```
 
 ### Условные выражения:
@@ -346,12 +346,12 @@ x := 3 + 2; * 100.                            "result=300. Sends message to same
 x > 10 ifTrue: [Transcript show: 'ifTrue'; cr].     "if then"
 x > 10 ifFalse: [Transcript show: 'ifFalse'; cr].   "if else"
 
-"if then else"
+                                               "if then else"
 x > 10                                                      
    ifTrue: [Transcript show: 'ifTrue'; cr]
    ifFalse: [Transcript show: 'ifFalse'; cr].
 
-"if else then"
+                                               "if else then"
 x > 10                                                      
    ifFalse: [Transcript show: 'ifFalse'; cr]
    ifTrue: [Transcript show: 'ifTrue'; cr].
@@ -362,7 +362,7 @@ Transcript
          ifFalse: ['ifFalse']);
    cr.
 
-"nested if then else"
+                                      "вложенные if then else"
 Transcript                                                  
    show:
       (x > 10
@@ -372,7 +372,7 @@ Transcript
          ifFalse: ['C']);
    cr.
 
-"switch functionality"
+                             "реализация switch через словарь"
 switch := Dictionary new.     
 switch at: $A put: [Transcript show: 'Case A'; cr].
 switch at: $B put: [Transcript show: 'Case B'; cr].
