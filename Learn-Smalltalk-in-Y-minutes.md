@@ -77,14 +77,14 @@ doSomethingWith: argumentObject
 * `A-Z`
 * `0-9`
 * `.+/*~<>@%|&?`
-* пробел, tab, cr, ff, lf
+* пробел, `tab`, `cr`, `lf`, `ff`
 
 ### Переменные:
 
-* variable names must be declared before use but are untyped
-* shared vars (globals, class vars) conventionally begin with uppercase (except the reserved names shown below)
-* local vars (instance vars, temporaries, method & block arguments) conventionally begin with lowercase
-* reserved names: nil, true, false, self, super, and thisContext
+* имена переменных должны быть объявлены перед использованием, но без объявления типа
+* разделяемые переменные (глобальные переменные,  переменные класса) по соглашению обычно начинаются с большой буквы (за исключением зарезервированных имен, показанных ниже)
+* локальные переменные (переменные экземпляра, временные внутри метода, аргументы метода и блока) обычно начинаются со строчных букв
+* зарезервированные имена: `nil`,` true`, `false`,` self`, `super` и` thisContext`
 
 ### Область действия переменных:
 
