@@ -1069,5 +1069,4 @@ Most Smalltalks are either free as in OSS or have a free downloadable version wi
 
 Автор [англоязычного оригинала](https://learnxinyminutes.com/docs/smalltalk/) **Jigyasa Grover**, и обновляется [шестью контрибуторами](https://github.com/adambard/learnxinyminutes-docs/blame/master/smalltalk.html.markdown).
 
-<hr>
-Перевод и проект по русификации Smalltalk/Pharo: https://github.com/ponyatov/Smalltalk
+[Перевод](https://github.com/ponyatov/Smalltalk/wiki/Learn-Smalltalk-in-Y-minutes) и проект по русификации Smalltalk/Pharo: https://github.com/ponyatov/Smalltalk
