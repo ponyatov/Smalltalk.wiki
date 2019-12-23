@@ -1,5 +1,7 @@
 # Выучить Smalltalk за Y минут
 
+оригинал: https://learnxinyminutes.com/docs/smalltalk/
+
 Загрузка исходного кода: [smalltalk.st](https://learnxinyminutes.com/docs/files/smalltalk.st)
 
 * Smalltalk - это полностью объектно-ориентированный (чистое ООП), динамически типизированный, рефлексивный язык программирования без «необъектных» типов.
