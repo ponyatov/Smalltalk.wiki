@@ -937,7 +937,7 @@ Display height.                              "get display height"
 ].
 ```
 
-#### Dynamic Message Calling/Compiling:
+#### Динамический вызов методов / компиляция:
 
 ```Smalltalk
 | receiver message result argument keyword1 keyword2 argument1 argument2 |
@@ -978,7 +978,7 @@ result := (Message
    sentTo: receiver.
 ```
 
-#### Class/Meta-Class:
+#### Класс / МетаКласс:
 
 ```Smalltalk
 | b x |
@@ -1012,7 +1012,7 @@ b := String isWords.                  "true if index instance vars contain words
 Object withAllSubclasses size.        "get total number of class entries"
 ```
 
-#### Debugging:
+#### Отладка:
 
 ```Smalltalk
 | a b x |
@@ -1036,7 +1036,7 @@ a := 'A1'. b := 'B2'. a become: b.      "switch two objects"
 Transcript show: a, b; cr.
 ```
 
-### Miscellaneous
+### Прочее
 
 ```Smalltalk
 | x |
@@ -1045,27 +1045,29 @@ x := FillInTheBlank request: 'Prompt Me'.       "prompt user for input"
 Utilities openCommandKeyHelp
 ```
 
-## Ready For More?
+## Готовы к большему?
 
-### Online Smalltalk systems
+### Системы Smalltalk в online
 
 Most Smalltalks are either free as in OSS or have a free downloadable version with some payment required for commercial usage. * Squeak * Pharo * Smalltalk/X * Gemstone * VA Smalltalk * VisualWorks Smalltalk
 
-### Online Smalltalk books and articles
+### Smalltalk книги и статьи
 
 * [Smalltalk Programming Resources](http://www.whoishostingthis.com/resources/smalltalk/)
 * [Smalltalk Cheatsheet](http://www.angelfire.com/tx4/cus/notes/smalltalk.html)
 * [Smalltalk-72 Manual](http://www.bitsavers.org/pdf/xerox/parc/techReports/Smalltalk-72_Instruction_Manual_Mar76.pdf)
 * [GNU Smalltalk User’s Guide](https://www.gnu.org/software/smalltalk/manual/html_node/Tutorial.html)
 
-### Historical Documentation(s)
+### Историческая документация
 
 * [BYTE: A Special issue on Smalltalk](https://archive.org/details/byte-magazine-1981-08)
 * [Smalltalk-72 Manual](http://www.bitsavers.org/pdf/xerox/parc/techReports/Smalltalk-72_Instruction_Manual_Mar76.pdf)
 * [Smalltalk, Objects, and Design](https://books.google.co.in/books?id=W8_Une9cbbgC&printsec=frontcover&dq=smalltalk&hl=en&sa=X&ved=0CCIQ6AEwAWoVChMIw63Vo6CpyAIV0HGOCh3S2Alf#v=onepage&q=smalltalk&f=false)
 * [Smalltalk: An Introduction to Application Development Using VisualWorks](https://books.google.co.in/books?id=zalQAAAAMAAJ&q=smalltalk&dq=smalltalk&hl=en&sa=X&ved=0CCgQ6AEwAmoVChMIw63Vo6CpyAIV0HGOCh3S2Alf/)
 
-Got a suggestion? A correction, perhaps? [Open an Issue](https://github.com/adambard/learnxinyminutes-docs/issues/new) on the Github Repo, or make a [pull request](https://github.com/adambard/learnxinyminutes-docs/edit/master/smalltalk.html.markdown) yourself!
+Есть предложение? Возможно исправление? Для оригинального Smalltalk in Y minutes [откройте Issue](https://github.com/adambard/learnxinyminutes-docs/issues/new) в репе Github, или сделайте [pull request](https://github.com/adambard/learnxinyminutes-docs/edit/master/smalltalk.html.markdown) из собственной репы!
 
-Originally contributed by Jigyasa Grover, and updated by [6 contributor(s)](https://github.com/adambard/learnxinyminutes-docs/blame/master/smalltalk.html.markdown).
+Перевод и проект по русификации Smalltalk/Pharo: https://github.com/ponyatov/Smalltalk
+
+Автор [англоязычного оригинала](https://learnxinyminutes.com/docs/smalltalk/) **Jigyasa Grover**, и обновлеяется [шестью контрибуторами](https://github.com/adambard/learnxinyminutes-docs/blame/master/smalltalk.html.markdown).
 ```
