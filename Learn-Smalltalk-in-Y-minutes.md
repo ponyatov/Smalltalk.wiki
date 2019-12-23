@@ -41,3 +41,35 @@ We start by sending size to self. self is the object currently running the code 
 
 If the block is run then we do some more message sending to the argument object and noting the ^ we return the answer back to our starting point and it gets assigned to result. If the block is ignored we seem to run out of code and so self is returned and assigned to result.
 
+## Smalltalk quick reference cheat-sheet
+
+Taken from [Smalltalk Cheatsheet](http://www.angelfire.com/tx4/cus/notes/smalltalk.html)
+
+### Allowable characters:
+
+* a-z
+* A-Z
+* 0-9
+* .+/*~<>@%|&?
+* blank, tab, cr, ff, lf
+
+### Variables:
+
+* variable names must be declared before use but are untyped
+* shared vars (globals, class vars) conventionally begin with uppercase (except the reserved names shown below)
+* local vars (instance vars, temporaries, method & block arguments) conventionally begin with lowercase
+* reserved names: nil, true, false, self, super, and thisContext
+
+### Variable scope:
+
+* Global: defined in a Dictionary named ‘Smalltalk’ and accessible by all objects in system
+* Special: (reserved) Smalltalk, super, self, true, false, & nil
+* Method Temporary: local to a method
+* Block Temporary: local to a block
+* Pool: variables in a Dictionary object, possibly shared with classes not directly related by inheritance
+* Method Parameters: automatic method temp vars that name the incoming parameters. Cannot be assigned to
+* Block Parameters: automatic block temp vars that name the incoming parameters. Cannot be assigned to
+* Class: shared with all instances of a class & its subclasses
+* Class Instance: unique to each instance of a class. Too commonly confused with class variables
+* Instance Variables: unique to each instance of a class
+
