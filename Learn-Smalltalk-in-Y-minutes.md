@@ -2,9 +2,9 @@
 
 Загрузка исходного кода: [smalltalk.st](https://learnxinyminutes.com/docs/files/smalltalk.st)
 
-* Smalltalk is a fully object-oriented, dynamically typed, reflective programming language with no ‘non-object’ types.
-* Smalltalk was created as the language to underpin the “new world” of computing exemplified by “human-computer symbiosis.”
-* It was designed and created in part for educational use, more so for constructionist learning, at the Learning Research Group (LRG) of Xerox PARC by Alan Kay, Dan Ingalls, Adele Goldberg, Ted Kaehler, Scott Wallace, and others during the 1970s.
+* Smalltalk - это полностью объектно-ориентированный (чистое ООП), динамически типизированный, рефлексивный язык программирования без «необъектных» типов.
+* Smalltalk был создан как язык для поддержки «нового мира» компьютеров, примером которого является «симбиоз человека с компьютером».
+* Он был разработан и создан частично для использования в образовательных целях, больше для [конструктивистского обучения](https://moodlearn.ru/mod/page/view.php?id=419), в группе исследований обучения (LRG) Xerox PARC ([Алан Кей](https://ru.wikipedia.org/wiki/%D0%9A%D1%8D%D0%B9,_%D0%90%D0%BB%D0%B0%D0%BD_%D0%9A%D1%91%D1%80%D1%82%D0%B8%D1%81), [Дэн Ингаллс](https://en.wikipedia.org/wiki/Dan_Ingalls), Адель Голдберг, Тед Келер, Скотт Уоллес и другие) в 1970-х годах.
 
 Feedback highly appreciated! Reach me at [@jigyasa_grover](https://twitter.com/jigyasa_grover) or send me an e-mail at grover.jigyasa1@gmail.com.
 
