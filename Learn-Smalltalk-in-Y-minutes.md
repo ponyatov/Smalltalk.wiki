@@ -233,7 +233,7 @@ x := 100 atRandom.                      "quick random number"
 
 #### Bitwise Manipulation:
 
-```
+```Smalltalk
 | b x |
 x := 16rFF bitAnd: 16r0F.           "and bits"
 x := 16rF0 bitOr: 16r0F.            "or bits"
@@ -250,7 +250,7 @@ b := 16rFF noMask: 16r0F.           "test if all bits set in mask clear in recei
 
 #### Conversion:
 
-```
+```Smalltalk
 | x |
 x := 3.99 asInteger.               "convert number to integer (truncates in Squeak)"
 x := 3.99 asFraction.              "convert number to fraction"
@@ -275,7 +275,7 @@ x := 15 storeStringBase: 16.
 * ^expression terminates block & method (exits all nested blocks)
 * blocks intended for long term storage should not contain ^
 
-```
+```Smalltalk
 | x y z |
 x := [ y := 1. z := 2. ]. x value.                          "simple block usage"
 x := [ :argOne :argTwo |   argOne, ' and ' , argTwo.].      "set up block with argument passing"
@@ -299,7 +299,7 @@ Transcript show: (x value: 'First' value: 'Second'); cr.    "use block with argu
 * private (methods private to class)
 * instance-creation (class methods for creating instance)
 
-```
+```Smalltalk
 | x |
 x := 2 sqrt.                                  "unary message"
 x := 2 raisedTo: 10.                          "keyword message"
@@ -315,7 +315,7 @@ x := 3 + 2; * 100.                            "result=300. Sends message to same
 
 ### Conditional Statements:
 
-```
+```Smalltalk
 | x |
 x > 10 ifTrue: [Transcript show: 'ifTrue'; cr].     "if then"
 x > 10 ifFalse: [Transcript show: 'ifFalse'; cr].   "if else"
@@ -356,7 +356,7 @@ result := (switch at: $B) value.
 
 ### Iteration statements:
 
-```
+```Smalltalk
 | x y |
 x := 4. y := 1.
 [x > 0] whileTrue: [x := x - 1. y := y * 2].     "while true loop"
@@ -371,7 +371,7 @@ x timesRepeat: [y := y * 2].                     "times repeat loop (i := 1 to x
 
 #### Character:
 
-```
+```Smalltalk
 | x y |
 x := $A.                         "character assignment"
 y := x isLowercase.              "test if lower case"
@@ -392,7 +392,7 @@ y := $A max: $B.
 
 #### Symbol:
 
-```
+```Smalltalk
 | b x y |
 x := #Hello.                                      "symbol assignment"
 y := 'String', 'Concatenation'.                   "symbol concatenation (result is string)"
@@ -415,7 +415,7 @@ y := x asSet.                                     "convert symbol to set collect
 
 #### String:
 
-```
+```Smalltalk
 | b x y |
 x := 'This is a string'.                           "string assignment"
 x := 'String', 'Concatenation'.                    "string concatenation"
@@ -448,7 +448,7 @@ y := x shuffled.                                  "randomly shuffle string"
 
 Fixed length collection - ByteArray: Array limited to byte elements (0-255) - WordArray: Array limited to word elements (0-2^32)
 
-```
+```Smalltalk
 | b x y sum max |
 x := #(4 3 2 1).                                 "constant array"
 x := Array with: 5 with: 4 with: 3 with: 2.      "create array with up to 4 elements"
@@ -492,7 +492,7 @@ y := x asSet.                                    "convert to set collection"
 
 acts like an expandable array
 
-```
+```Smalltalk
 | b x y sum max |
 x := OrderedCollection 
      with: 4 with: 3 with: 2 with: 1.            "create collection with up to 4 elements"
@@ -540,7 +540,7 @@ y := x asSet.                                    "convert to set collection"
 
 like OrderedCollection except order of elements determined by sorting criteria
 
-```
+```Smalltalk
 | b x y sum max |
 x := SortedCollection 
      with: 4 with: 3 with: 2 with: 1.              "create collection with up to 4 elements"
@@ -587,7 +587,7 @@ y := x asSet.                                       "convert to set collection"
 
 like OrderedCollection except elements are in no particular order
 
-```
+```Smalltalk
 | b x y sum max |
 x := Bag with: 4 with: 3 with: 2 with: 1.        "create collection with up to 4 elements"
 x := Bag new.                                    "allocate collection"
@@ -625,7 +625,7 @@ like Bag except duplicates not allowed
 
 uses identity test (== rather than =)
 
-```
+```Smalltalk
 | b x y sum max |
 x := Set with: 4 with: 3 with: 2 with: 1.        "create collection with up to 4 elements"
 x := Set new.                                    "allocate collection"
@@ -656,7 +656,7 @@ y := x asSet.                                    "convert to set collection"
 
 #### Interval:
 
-```
+```Smalltalk
 | b x y sum max |
 x := Interval from: 5 to: 10.                     "create interval object"
 x := 5 to: 10.
@@ -687,7 +687,7 @@ y := x asSet.                                     "convert to set collection"
 
 #### Associations:
 
-```
+```Smalltalk
 | x y |
 x := #myVar->'hello'.
 y := x key.
@@ -700,7 +700,7 @@ y := x value.
 
 uses identity test (== rather than =)
 
-```
+```Smalltalk
 | b x y |
 x := Dictionary new.                   "allocate collection"
 x add: #a->4; 
@@ -768,7 +768,7 @@ Smalltalk removeKey: #CMRDictionary ifAbsent: [].     "remove user dictionary fr
 
 #### Internal Stream:
 
-```
+```Smalltalk
 | b x ios |
 ios := ReadStream on: 'Hello read stream'.
 ios := ReadStream on: 'Hello read stream' from: 1 to: 5.
@@ -795,8 +795,9 @@ x := ios contents.
 b := ios atEnd.
 ```
 
-```
-FileStream:
+#### FileStream:
+
+```Smalltalk
 | b x ios |
 ios := FileStream newFileNamed: 'ios.txt'.
 ios nextPut: $H; cr.
@@ -813,7 +814,11 @@ x := ios next.
 x := ios peek.
 b := ios atEnd.
 ios close.
-Date:
+```
+
+#### Date:
+
+```Smalltalk
 | x y |
 x := Date today.                                "create date for today"
 x := Date dateAndTimeNow.                       "create date from current time/date"
@@ -844,7 +849,11 @@ y := x subtractDays: 10.                        "subtract days to date object"
 y := x subtractDate: (Date today).              "subtract date (result in days)"
 y := x printFormat: #(2 1 3 $/ 1 1).            "print formatted date"
 b := (x <= Date today).                         "comparison"
-Time:
+```
+
+#### Time:
+
+```Smalltalk
 | x y |
 x := Time now.                                      "create time from current time"
 x := Time dateAndTimeNow.                           "create time from current time/date"
@@ -861,7 +870,11 @@ y := x asSeconds.                                   "convert time to seconds"
 x := Time millisecondsToRun: [                      "timing facility"
    1 to: 1000 do: [:index | y := 3.14 * index]].
 b := (x <= Time now).                               "comparison"
-Point:
+```
+
+#### Point:
+
+```Smalltalk
 | x y |
 x := 200@100.                            "obtain a new point"
 y := x x.                                "x coordinate"
@@ -883,9 +896,17 @@ x := 200@100 // 3@4.                     "divide points"
 x := 200@100 max: 50@200.                "max x and y"
 x := 200@100 min: 50@200.                "min x and y"
 x := 20@5 dotProduct: 10@2.              "sum of product (x1*x2 + y1*y2)"
-Rectangle:
+```
+
+#### Rectangle:
+
+```Smalltalk
 Rectangle fromUser.
-Pen:
+```
+
+#### Pen:
+
+```Smalltalk
 | myPen |
 Display restoreAfter: [
    Display fillWhite.
@@ -910,7 +931,11 @@ Display width.                               "get display width"
 Display height.                              "get display height"
 
 ].
-Dynamic Message Calling/Compiling:
+```
+
+#### Dynamic Message Calling/Compiling:
+
+```Smalltalk
 | receiver message result argument keyword1 keyword2 argument1 argument2 |
 
 "unary message"
@@ -947,7 +972,11 @@ result := (Message
       setSelector: (keyword1, keyword2) asSymbol
       arguments: (Array with: argument1 with: argument2))
    sentTo: receiver.
-Class/Meta-Class:
+```
+
+#### Class/Meta-Class:
+
+```Smalltalk
 | b x |
 x := String name.                     "class name"
 x := String category.                 "organization category"
@@ -977,7 +1006,11 @@ b := String isBits.                   "true if index instance vars contain bytes
 b := String isBytes.                  "true if index instance vars contain bytes"
 b := String isWords.                  "true if index instance vars contain words"
 Object withAllSubclasses size.        "get total number of class entries"
-Debugging:
+```
+
+#### Debugging:
+
+```Smalltalk
 | a b x |
 x yourself.                             "returns receiver"
 String browse.                          "browse specified class"
@@ -1001,7 +1034,7 @@ Transcript show: a, b; cr.
 
 ### Miscellaneous
 
-```
+```Smalltalk
 | x |
 "Smalltalk condenseChanges."                    "compress the change file"
 x := FillInTheBlank request: 'Prompt Me'.       "prompt user for input"
