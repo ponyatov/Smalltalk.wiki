@@ -17,11 +17,11 @@
 
 ### Функции не вызываются, их нет; объектам отправляются сообщения, которые активируют методы
 
-* Work is done by sending messages to objects, which decide how to respond to that message and run a method as a result, which eventually returns some object to the original message sending code.
-* The system knows the class of the object receiving a message and looks up the message in that class’s list of methods. If it is not found, the lookup continues in the super class until either it is found or the root of the classes is reached and there is still no relevant method.
-* If a suitable method is found the code is run, and the same process keeps on going with all the methods sent by that method and so on forever.
-* If no suitable method is found an exception is raised, which typically results in a user interface notifier to tell the user that the message was not understood. It is entirely possible to catch the exception and do something to fix the problem, which might range from ‘ignore it’ to ‘load some new packages for this class and try again’.
-* A method (more strictly an instance of the class CompiledMethod) is a chunk of Smalltalk code that has been compiled into bytecodes. Executing methods start at the beginning and return to the sender when a return is encountered (we use ^ to signify ‘return the follwing object’) or the end of the code is reached, in which case the current object running the code is returned.
+* Работа выполняется путем отправки сообщений объектам, которые сами решают, как реагировать на это сообщение, и в результате запускают метод, который в конечном итоге возвращает некоторый объект коду отправителя сообщения.
+* Система знает класс объекта, получающего сообщение, и ищет обработчик сообщения в списке методов этого класса. Если он не найден, поиск в продолжается цепочке суперклассов до тех пор, пока обработчик не будет найден, или пока не будет достигнут корень дерева классов, а соответствующий метод все еще не найден.
+* Если подходящий метод найден, запускается код, и тот же процесс передачи сообщений продолжается рекурсивно со всеми сообщениями, отправленными этим методом, и так далее до бесконечности.
+* Если подходящего метода не найдено, возникает исключение, которое обычно приводит к уведомлению через пользовательский интерфейс отладчика, сообщающему пользователю, что сообщение не понято. Также возможно перехватить это исключение программно, и сделать что-то для решения проблемы, что может варьироваться от «игнорировать это» до «загрузить некоторые новые пакеты для этого класса и повторить попытку».
+* Метод (если точнее, экземпляр класса `CompiledMethod`) -- это фрагмент кода на Smalltalk, который был скомпилирован в байт-код. Исполняемые методы запускаются с начала, и передают управление отправителю при обнаружении команды возврата (мы используем `^ object` для обозначения «вернуть этот объект»), или когда достигнут конец кода, в этом случае возвращается объект-результат последнего выполненного выражения.
 
 ### Простой синтаксис
 
