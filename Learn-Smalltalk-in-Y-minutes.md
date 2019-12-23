@@ -1,4 +1,4 @@
-# Learn Smalltalk in Y minutes
+# Выучить Smalltalk за Y минут
 
 Загрузка исходного кода: [smalltalk.st](https://learnxinyminutes.com/docs/files/smalltalk.st)
 
@@ -997,25 +997,37 @@ x primitiveFailed.                      "system primitive failed"
 
 a := 'A1'. b := 'B2'. a become: b.      "switch two objects"
 Transcript show: a, b; cr.
-Miscellaneous
+```
+
+### Miscellaneous
+
+```
 | x |
 "Smalltalk condenseChanges."                    "compress the change file"
 x := FillInTheBlank request: 'Prompt Me'.       "prompt user for input"
 Utilities openCommandKeyHelp
-Ready For More?
-Online Smalltalk systems
+```
+
+## Ready For More?
+
+### Online Smalltalk systems
+
 Most Smalltalks are either free as in OSS or have a free downloadable version with some payment required for commercial usage. * Squeak * Pharo * Smalltalk/X * Gemstone * VA Smalltalk * VisualWorks Smalltalk
 
-Online Smalltalk books and articles
-Smalltalk Programming Resources
-Smalltalk Cheatsheet
-Smalltalk-72 Manual
-GNU Smalltalk User’s Guide
-Historical Documentation(s)
-BYTE: A Special issue on Smalltalk
-Smalltalk-72 Manual
-Smalltalk, Objects, and Design
-Smalltalk: An Introduction to Application Development Using VisualWorks
+### Online Smalltalk books and articles
+
+* [Smalltalk Programming Resources](http://www.whoishostingthis.com/resources/smalltalk/)
+* [Smalltalk Cheatsheet](http://www.angelfire.com/tx4/cus/notes/smalltalk.html)
+* [Smalltalk-72 Manual](http://www.bitsavers.org/pdf/xerox/parc/techReports/Smalltalk-72_Instruction_Manual_Mar76.pdf)
+* [GNU Smalltalk User’s Guide](https://www.gnu.org/software/smalltalk/manual/html_node/Tutorial.html)
+
+### Historical Documentation(s)
+
+* [BYTE: A Special issue on Smalltalk](https://archive.org/details/byte-magazine-1981-08)
+* [Smalltalk-72 Manual](http://www.bitsavers.org/pdf/xerox/parc/techReports/Smalltalk-72_Instruction_Manual_Mar76.pdf)
+* [Smalltalk, Objects, and Design](https://books.google.co.in/books?id=W8_Une9cbbgC&printsec=frontcover&dq=smalltalk&hl=en&sa=X&ved=0CCIQ6AEwAWoVChMIw63Vo6CpyAIV0HGOCh3S2Alf#v=onepage&q=smalltalk&f=false)
+* [Smalltalk: An Introduction to Application Development Using VisualWorks](https://books.google.co.in/books?id=zalQAAAAMAAJ&q=smalltalk&dq=smalltalk&hl=en&sa=X&ved=0CCgQ6AEwAmoVChMIw63Vo6CpyAIV0HGOCh3S2Alf/)
+
 Got a suggestion? A correction, perhaps? Open an Issue on the Github Repo, or make a pull request yourself!
 
 Originally contributed by Jigyasa Grover, and updated by 6 contributor(s).
