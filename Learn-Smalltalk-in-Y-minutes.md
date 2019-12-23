@@ -13,6 +13,7 @@
 проект по продвижению Smalltalk/Pharo: https://github.com/ponyatov/Smalltalk
 
 ## Основы
+
 ### Всё есть объект
 
 Да, всё. Целые числа являются экземплярами одного из числовых классов. Классы являются экземплярами класса `Metaclass` и так же управляемы сообщениями, как и любой другой объект. Все классы являются частью одного дерева классов; нет непересекающихся деревьев классов. Кадры стека являются объектами и ими можно манипулировать, именно так и работает отладчик. Нет указателей на адреса в памяти, которые вы можете разыменовать и увязнуть в них.
@@ -37,13 +38,28 @@ Smalltalk имеет очень простой синтаксис, полное 
 
 #### Пример
 
-`result := myObject doSomethingWith: thatObject` We are sending the message ‘`doSomethingWith:`’ to `myObject`. This happens to be a message that has a single argument but that’s not important yet. ‘`myObject`’ is a ‘`MyExampleClass`’ instance so the system looks at the list of messages understood by `MyExampleClass - beClever - doWierdThing: - doSomethingWith`
+```result := myObject doSomethingWith: thatObject```
 
-In searching we see what initially looks like a match - but no, it lacks the final colon. So we find the super class of MyExampleClass - BigExampleClass. Which has a list of known messages of its own - beClever - doSomethingWith: - buildCastleInAir - annoyUserByDoing:
+Мы отправляем сообщение ‘`doSomethingWith:`’ (`чтотоСделать:`) объекту `myObject` (`мойОбъект`). Это сообщение с одним аргументом, но это пока не важно. ‘`myObject`’ это экземпляр класса ‘`MyExampleClass`’ (`МойПримерКласса`) поэтому система смотрит на список сообщений, понимаемых классом `MyExampleClass`:
+* `beClever`
+* `doWierdThing:`
+* `doSomethingWith`
 
-We find a proper exact match and start to execute the code doSomethingWith: argumentObject "A comment about what this code is meant to do and any known limitations, problems, where it might be further documented etc" self size > 4 ifTrue: [^argumentObject sizeRelatingTo: self].
+В процессе поиска мы видим имя метода, который изначально выглядит как совпадение -- но нет, в его имени нет финального двоеточия. Поэтому мы продолжаем поиск в суперклассе: `MyExampleClass -super-> BigExampleClass`. Суперкласс `BigExampleClass` тоже имеет собственный список сообщений, которые он знает:
+* `beClever`
+* `doSomethingWith:`
+* `buildCastleInAir`
+* `annoyUserByDoing:`
 
-Everything here except the ^ involves sending more messages. Event the ifTrue: that you might think is a language control structure is just Smalltalk code.
+Мы находим правильное точное соответствие и начинаем выполнять код найденного метода
+```Smalltalk
+doSomethingWith: argumentObject
+    "Комментарий о том, для чего предназначен этот код, о любых известных ограничениях, проблемах, где еще он может быть документирован, и т.д."
+    self size > 4
+        ifTrue: [ ^ argumentObject sizeRelatingTo: self ].
+```
+
+Всё здесь, кроме префиксного оператора `^`, включает в себя отправку большего количества сообщений, повторяя процесс, описанный выше. Даже `ifTrue:`, которое, как вы думаете, является структурой управления в языке Smalltalk, является просто таким же сообщением, как и все остальные.
 
 We start by sending size to self. self is the object currently running the code - so in this case it is the myObject we started with. size is a very common message that we might anticipate tells us something about how big an object is; you could look it up with the Smalltalk tools very simply. The result we get is then sent the message > with the plain old integer 4 (which is an object too; no strange primitive types to pollute the system here) and nobody should be surprised the > is a comparison that answers true or false. That boolean (which is actually a Boolean object in Smalltalk) is sent the message ifTrue: with the block of code between the [] as its argument; obvioulsy a true boolean might be expected to run that block of code and a false to ignore it.
 
