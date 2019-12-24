@@ -399,20 +399,20 @@ x timesRepeat: [y := y * 2].                     "повтор x раз (i := 1 
 
 ```Smalltalk
 | x y |
-x := $A.                         "character assignment"
-y := x isLowercase.              "test if lower case"
-y := x isUppercase.              "test if upper case"
-y := x isLetter.                 "test if letter"
-y := x isDigit.                  "test if digit"
-y := x isAlphaNumeric.           "test if alphanumeric"
-y := x isSeparator.              "test if separator char"
-y := x isVowel.                  "test if vowel"
-y := x digitValue.               "convert to numeric digit value"
-y := x asLowercase.              "convert to lower case"
-y := x asUppercase.              "convert to upper case"
-y := x asciiValue.               "convert to numeric ascii value"
-y := x asString.                 "convert to string"
-b := $A <= $B.                   "comparison"
+x := $A.                         "присвоение"
+y := x isLowercase.              "test if строчная"
+y := x isUppercase.              "test if прописная"
+y := x isLetter.                 "test if буква"
+y := x isDigit.                  "test if цифра"
+y := x isAlphaNumeric.           "test if буквоцифра"
+y := x isSeparator.              "test if разделитель (знак преписания)"
+y := x isVowel.                  "test if гласная"
+y := x digitValue.               "convert в значение цифры"
+y := x asLowercase.              "convert в нижний регистр"
+y := x asUppercase.              "convert в верхний регистр"
+y := x asciiValue.               "convert в ascii код"
+y := x asString.                 "convert в строку"
+b := $A <= $B.                   "алфавитное сравнение"
 y := $A max: $B.
 ```
 
@@ -420,54 +420,54 @@ y := $A max: $B.
 
 ```Smalltalk
 | b x y |
-x := #Hello.                                      "symbol assignment"
-y := 'String', 'Concatenation'.                   "symbol concatenation (result is string)"
-b := x isEmpty.                                   "test if symbol is empty"
-y := x size.                                      "string size"
-y := x at: 2.                                     "char at location"
-y := x copyFrom: 2 to: 4.                         "substring"
-y := x indexOf: $e ifAbsent: [0].                 "first position of character within string"
-x do: [:a | Transcript show: a printString; cr].  "iterate over the string"
-b := x conform: [:a | (a >= $a) & (a <= $z)].     "test if all elements meet condition"
-y := x select: [:a | a > $a].                     "return all elements that meet condition"
-y := x asString.                                  "convert symbol to string"
-y := x asText.                                    "convert symbol to text"
-y := x asArray.                                   "convert symbol to array"
-y := x asOrderedCollection.                       "convert symbol to ordered collection"
-y := x asSortedCollection.                        "convert symbol to sorted collection"
-y := x asBag.                                     "convert symbol to bag collection"
-y := x asSet.                                     "convert symbol to set collection"
+x := #Hello.                                      "присваивание"
+y := 'String', 'Concatenation'.                   "конкатенация в строку"
+b := x isEmpty.                                   "test на пустоту"
+y := x size.                                      "длина строки"
+y := x at: 2.                                     "буква в позиции"
+y := x copyFrom: 2 to: 4.                         "получение подстроки"
+y := x indexOf: $e ifAbsent: [0].                 "поиск подстроки"
+x do: [:a | Transcript show: a printString; cr].  "итерация по строке"
+b := x conform: [:a | (a >= $a) & (a <= $z)].     "test все элементы соответствуют условию"
+y := x select: [:a | a > $a].                     "выборка элементов по условию"
+y := x asString.                                  "convert в строку"
+y := x asText.                                    "convert в текст"
+y := x asArray.                                   "convert в массив"
+y := x asOrderedCollection.
+y := x asSortedCollection.
+y := x asBag.
+y := x asSet.
 ```
 
 #### `String`: строка
 
 ```Smalltalk
 | b x y |
-x := 'This is a string'.                           "string assignment"
-x := 'String', 'Concatenation'.                    "string concatenation"
-b := x isEmpty.                                    "test if string is empty"
-y := x size.                                       "string size"
-y := x at: 2.                                      "char at location"
-y := x copyFrom: 2 to: 4.                          "substring"
-y := x indexOf: $a ifAbsent: [0].                  "first position of character within string"
-x := String new: 4.                                "allocate string object"
-x                                                  "set string elements"
+x := 'This is a string'.                           "присваивание"
+x := 'String', 'Concatenation'.                    "конкатенация строк (склеивание)"
+b := x isEmpty.                                    "test пустая строка"
+y := x size.                                       "размер"
+y := x at: 2.                                      "буква по позиции"
+y := x copyFrom: 2 to: 4.                          "выборка подстроки"
+y := x indexOf: $a ifAbsent: [0].                  "поиск подстроки"
+x := String new: 4.                                "создание строки заданной длины"
+x                                                  "установка букв по позиции"
    at: 1 put: $a;
    at: 2 put: $b;
    at: 3 put: $c;
    at: 4 put: $e.
-x := String with: $a with: $b with: $c with: $d.  "set up to 4 elements at a time"
-x do: [:a | Transcript show: a printString; cr].  "iterate over the string"
-b := x conform: [:a | (a >= $a) & (a <= $z)].     "test if all elements meet condition"
-y := x select: [:a | a > $a].                     "return all elements that meet condition"
-y := x asSymbol.                                  "convert string to symbol"
-y := x asArray.                                   "convert string to array"
-x := 'ABCD' asByteArray.                          "convert string to byte array"
-y := x asOrderedCollection.                       "convert string to ordered collection"
-y := x asSortedCollection.                        "convert string to sorted collection"
-y := x asBag.                                     "convert string to bag collection"
-y := x asSet.                                     "convert string to set collection"
-y := x shuffled.                                  "randomly shuffle string"
+x := String with: $a with: $b with: $c with: $d.  "создание строки (до 4х элементов инициализации)"
+x do: [:a | Transcript show: a printString; cr].  "итерация по строке"
+b := x conform: [:a | (a >= $a) & (a <= $z)].     "test на соответствие элементов"
+y := x select: [:a | a > $a].                     "выборка элементов по условию"
+y := x asSymbol.
+y := x asArray.
+x := 'ABCD' asByteArray.                          "convert в массив байт"
+y := x asOrderedCollection.
+y := x asSortedCollection.
+y := x asBag.
+y := x asSet.
+y := x shuffled.                                  "случайное перемешивание"
 ```
 
 #### `Array`: массив постоянной длины
