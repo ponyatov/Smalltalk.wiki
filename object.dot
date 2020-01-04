@@ -1,4 +1,5 @@
 digraph {
+    rankdir=LR;
     Object -> Primitive;
     Object -> Container;
     Object -> Control;
