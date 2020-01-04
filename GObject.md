@@ -113,3 +113,23 @@ GObject >> pad: depth
 * `A // B` запихнуть `B` в `A.nest` как в стек
 * `A << B` `(<T):B>` положить в слот по имени типа `A.slot[B.type]=B`
 * `A >> B` `<T(:B>)` положить в слот по значению `A.slot[B.val]=B`
+
+Если в методе нет явного возврата через `^`, возвращается `self`
+
+```Smalltalk
+operator
+GObject >> #// that
+	nest add: that.
+```
+
+```Smalltalk
+operator
+GObject >> #<< that
+	self at: ( that type ) put: that.
+```
+
+```Smalltalk
+operator
+GObject >> #>> that
+	self at: ( that val ) put: that.
+```
