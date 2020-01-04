@@ -1,4 +1,4 @@
-IMG  = graph.png object.png
+IMG  = graph.png object.png gcc.png
 
 pull:
 	git pull -v
