@@ -1,0 +1,19 @@
+digraph {
+    rankdir=LR;
+    Object -> Primitive -> Symbol;
+                Primitive -> String;
+                Primitive -> Number -> Integer -> Hex ;
+                                        Integer -> Bin ;
+    Object -> Container;
+                Container -> Vector;
+                Container -> Dict;
+                Container -> Stack;
+                Container -> Queue;
+                Container -> Set;
+    Object -> Meta -> Class ;
+                Meta -> Fn -> Method;
+                Meta -> Lang -> C89 -> Cpp;
+                        Lang -> Java;
+                        Lang -> JS;
+
+}
