@@ -17,5 +17,17 @@ GObject subclass: #GCC
 Как пример, функция `main()` генерируется статическим методом класса [[GCC]]:
 
 ```Smalltalk
-GCC class >> main
+" генерация кода функции main() "
+GCC main cc
 ```
+
+```Smalltalk
+code generation
+GCC class >> main
+	| main |
+	main := GCFn initialize: #main.
+	main at:#ret put: ( GCType int ).
+	^ main
+```
+
+При создании в слот `main.ret` прописывается обязательный сишный `int`, который создается как узел соответствующего типа [[GCType int]] (конструктор узла реализован как статический метод класса [[GCType]])
