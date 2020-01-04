@@ -7,5 +7,6 @@ Smalltalk ([ˈsmɔːltɔːk]) — объектно-ориентированны�
 # Учебные материалы
 
 * [[Learn Smalltalk in Y minutes]]
+* [перевод Little Smalltalk](https://github.com/ponyatov/budd/releases/latest)
 
 ### [[Программирование в объектных графах]]
