@@ -1,0 +1,5 @@
+digraph {
+    Object -> Primitive;
+    Object -> Container;
+    Object -> Control;
+}

@@ -1,6 +1,11 @@
+IMG  = object.png
+
 pull:
 	git pull -v
-push:
+push: $(IMG)
 	git push -v
 sync:
 	$(MAKE) pull && $(MAKE) push
+
+%.png: %.dot
+	dot -Tpng -o $@ $<
