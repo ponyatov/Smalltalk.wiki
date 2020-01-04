@@ -15,6 +15,20 @@ Object subclass: #GObject
 * `nest` массив упорядоченных ссылок на узлы <br>
 вектор, массив, стек, очередь
 
+## Пример создания объектного графа
+
+Выполнение этого кода с `print` дает дамп построенного графа:
+
+```Smalltalk
+( GObject initialize: #Hello )
+// 
+( GObject initialize: #World )
+<<
+( GObject initialize: #left )
+>>
+( GObject initialize: #right )
+```
+
 ### инициализация
 
 ```Smalltalk
