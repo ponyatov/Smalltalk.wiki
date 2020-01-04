@@ -14,3 +14,16 @@ Object subclass: #GObject
 при выполнении объектных графов может одновременно функционировать как ассоциативный массив, среда c определениями переменных (env, environment), словарь атрибутов объекта
 * `nest` массив упорядоченных ссылок на узлы <br>
 вектор, массив, стек, очередь
+
+### инициализация
+
+```Smalltalk
+GObject class >> initialize: aVal
+  ^ ( self new ) initialize: aVal
+```
+```Smalltalk
+GObject >> initialize: aVal
+	val  := aVal.
+	slot := Dictionary new.
+	nest := OrderedCollection new.
+```
