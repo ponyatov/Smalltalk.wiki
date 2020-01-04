@@ -17,7 +17,7 @@ Object subclass: #GObject
 
 ## Пример создания объектного графа
 
-Выполнение этого кода с `print` дает дамп построенного графа:
+Выполнение этого кода с `print` 
 
 ```Smalltalk
 ( GObject initialize: #Hello )
@@ -29,11 +29,23 @@ Object subclass: #GObject
 ( GObject initialize: #right )
 ```
 
+дает дамп построенного графа:
+```
+<object:Hello>
+	object = <object:left>
+	right = <object:right>
+	0 : <object:World>
+```
+
+* имя класса переводится в нижний регистр, указывая что это инстанс этого объекта
+* ведущая буква-префикс отрезается<br>(в Pharo не поддерживаются пространства имен, приходится использовать
+префикс чтобы не перекрывать имена системных классов)
+
 ### инициализация
 
 ```Smalltalk
 GObject class >> initialize: aVal
-  ^ ( self new ) initialize: aVal
+	^ ( self new ) initialize: aVal
 ```
 ```Smalltalk
 GObject >> initialize: aVal
@@ -41,3 +53,33 @@ GObject >> initialize: aVal
 	slot := Dictionary new.
 	nest := OrderedCollection new.
 ```
+
+### текстовый дамп
+
+Дамп выводится в виде дерева, за начало берется интересующий нас узел, которому посылается одно из сообщений:
+
+```Smalltalk
+GObject >> printString 
+	^ self dump: 0 prefix: ''
+```
+```Smalltalk
+dump: depth prefix: pfx
+	| tree idx |
+	" header "
+	tree := ( self pad: depth ) , ( self head: pfx ).
+	" slot{}s "
+	slot keysAndValuesDo: [ :key :item | tree := tree ,
+		( item dump:(depth+1) prefix:(key , ' = ') ) ].
+	" nest[]ed "
+	idx := 0.
+	nest do: [ :item | tree := tree ,
+		( item dump:(depth+1) prefix:(idx asString , ' : ') ) .
+		idx := idx+1. ].
+	" subtree "
+	^ tree
+```
+
+Выполняется рекурсивный обход графа, на каждом шаге рекурсии соответствующая секция дампа сдвигается
+табуляциями. Сначала выводится заголовок в формате `<T:V>`, потом обходятся слоты, и вложенные элементы по порядку. Для слотов выводятся их имена, для вложенных элементов внутренний счетчик.
+
+
