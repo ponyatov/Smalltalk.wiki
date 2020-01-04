@@ -20,6 +20,10 @@ GObject subclass: #GCC
 " генерация кода функции main() "
 GCC main cc
 ```
+выполнение кода через print или inspect выведет строку **исходного кода**:
+```C++
+int main(){}
+```
 
 ```Smalltalk
 code generation
