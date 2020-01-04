@@ -61,10 +61,12 @@ GObject >> initialize: aVal
 Дамп выводится в виде дерева, за начало берется интересующий нас узел, которому посылается одно из сообщений:
 
 ```Smalltalk
+printing
 GObject >> printString 
 	^ self dump: 0 prefix: ''
 ```
 ```Smalltalk
+printing
 dump: depth prefix: pfx
 	| tree idx |
 	" header "
@@ -83,5 +85,27 @@ dump: depth prefix: pfx
 
 Выполняется рекурсивный обход графа, на каждом шаге рекурсии соответствующая секция дампа сдвигается
 табуляциями. Сначала выводится заголовок в формате `<T:V>`, потом обходятся слоты, и вложенные элементы по порядку. Для слотов выводятся их имена, для вложенных элементов внутренний счетчик.
+
+```Smalltalk
+GObject >> head: prefix
+	^ prefix , '<' , ( self type ) , ':' , ( self val ) , '>'
+```
+```Smalltalk
+GObject >> type
+	| type |
+	type := self className asLowercase.
+	^ type copyFrom: 2 to: ( type size)
+```
+```Smalltalk
+GObject >> val
+	^ val asString 
+```
+```Smalltalk
+GObject >> pad: depth
+	| tabs |
+	tabs := String cr.
+	depth timesRepeat: [ tabs := tabs , String tab ].
+	^ tabs
+```
 
 
