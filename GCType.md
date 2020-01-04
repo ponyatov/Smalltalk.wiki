@@ -7,5 +7,12 @@ GCC subclass: #GCType
 	package: 'Graph'
 ```
 
+Метод кодогенератора возвращает имя типа:
+
+```Smalltalk
+GCType >> cc
+	^ self val
+```
+
 * [[GCType int]]
 
